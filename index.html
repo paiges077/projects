@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paige's Projects</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Projects">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141215);--card:light-dark(#fff,#1f1c20);--ink:light-dark(#1d1a1c,#f1ece8);--mute:light-dark(#6d6569,#aca2a6);--line:light-dark(#e5dfda,#332e33)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+h1{font:400 clamp(34px,5vw,52px)/1.05 "Young Serif",Georgia,serif;margin:0}
+.sub{color:var(--mute);margin:8px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+a.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;min-height:150px;transition:transform .15s}
+a.card:hover{transform:translateY(-2px)}
+a.card:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.sw{width:40px;height:40px;border-radius:12px;background:var(--c)}
+.card h2{font:400 24px/1.1 "Young Serif",serif;margin:6px 0 0}
+.card p{margin:0;color:var(--mute);font-size:15px}
+@media(prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Projects</h1>
+  <p class="sub">Little things, one tap away.</p>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+{
+// Add a project: put its folder next to this file, then add a line here.
+const PROJECTS=[
+  {path:"thanksgiving/",title:"Thanksgiving Cook Day",note:"Day plan, step-by-step recipes, shopping and pack lists",color:"#7a1f2b"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("grid").innerHTML=PROJECTS.map(p=>`<a class="card" href="${esc(p.path)}" style="--c:${esc(p.color)}"><span class="sw"></span><h2>${esc(p.title)}</h2><p>${esc(p.note)}</p></a>`).join("");
+}
+</script>
+</body>
+</html>

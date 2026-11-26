@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanksgiving Cook Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, kitchen-practical, readable at arm's length with flour on your hands.
+   IDEA: a recipe box — a big run-of-day schedule card, then one index card per step.
+   PICTURE: the schedule itself, large hanging times, with a live "now" marker.
+   COLOUR and TYPE: cranberry field, warm white card, squash-gold accent; Young Serif + Figtree.
+   LAYOUT: cranberry header band, tab row, one view at a time; step decks scroll sideways. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f3ee,#1a1114);--card:light-dark(#ffffff,#26191d);--ink:light-dark(#22181a,#f3e9e4);
+--mute:light-dark(#6f6064,#b9a8ac);--line:light-dark(#e6dcd6,#3a2a2f);
+--cran:#7a1f2b;--cran2:light-dark(#7a1f2b,#e07a86);--gold:#e8a33d;--goldsoft:light-dark(#fbefd9,#3b2b16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+header{background:var(--cran);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px) 0}
+header h1{font-size:clamp(32px,5vw,50px)}
+header p{margin:8px 0 0;color:#f4d6da;max-width:60ch}
+.leave{display:inline-flex;gap:8px;align-items:baseline;background:var(--gold);color:#2a1a05;border-radius:999px;padding:6px 14px;font-weight:700;margin-top:14px;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:22px;scrollbar-width:none}
+nav a{flex:none;color:#f4d6da;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600;min-height:44px}
+nav a[aria-current=page]{background:var(--bg);color:var(--cran2)}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:1000px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 120px}
+.view[hidden]{display:none}
+.vt{font-size:clamp(28px,4vw,40px)}
+.lede{color:var(--mute);margin:6px 0 22px}
+.tl{list-style:none;margin:0;padding:0;background:var(--card);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.tl li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:16px;padding:18px 22px;border-top:1px solid var(--line);align-items:start}
+.tl li:first-child{border-top:0}
+.tl time{font-family:"Young Serif",serif;font-size:30px;line-height:1;color:var(--cran2);white-space:nowrap}
+.tl b{display:block;font-size:18px}
+.tl .what{color:var(--mute);font-size:16px}
+.tl .go{display:inline-block;margin-top:6px;color:var(--cran2);font-weight:600;font-size:15px;text-decoration:none}
+.tl .go:hover{text-decoration:underline}
+.tl li.brk{background:var(--goldsoft)}
+.tl li.now{box-shadow:inset 6px 0 0 var(--gold);background:var(--goldsoft)}
+.tl li.done{opacity:.5}
+.tl li.final time{color:var(--ink)}
+.tip{margin-top:20px;padding:16px 20px;border-radius:16px;background:var(--card);border:1px dashed var(--line);color:var(--mute);font-size:16px}
+.deckhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.deckhead h2{font-size:clamp(30px,4vw,42px)}
+.src{color:var(--mute);font-size:15px;margin-top:4px}
+.ctrl{display:flex;gap:8px;align-items:center}
+.ctrl span{font-weight:700;color:var(--mute);min-width:5.5em;text-align:center;white-space:nowrap}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer;background:var(--cran);color:#fff}
+button.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.35;cursor:default}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:8px;scrollbar-width:thin}
+.slide{flex:0 0 100%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,44px);min-height:400px;display:flex;flex-direction:column}
+.num{font-family:"Young Serif",serif;color:var(--gold);font-size:64px;line-height:1}
+.slide h3{font-size:clamp(26px,3.4vw,38px);margin:10px 0 12px}
+.slide p{margin:0 0 10px;max-width:60ch;font-size:clamp(17px,2vw,20px)}
+.slide .note{color:var(--mute);font-size:16px}
+.slide .foot{margin-top:auto;padding-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.qhead{font-size:14px;font-weight:700;color:var(--mute);margin-top:8px}
+.qty{list-style:none;margin:6px 0;padding:14px 18px;background:var(--goldsoft);border-radius:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2px 24px;max-width:760px}
+.qty li{padding:5px 0;font-size:17px;font-weight:600}
+.qty li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:10px;vertical-align:2px}
+.ing{columns:2 15em;column-gap:32px;padding:0;margin:4px 0 0;list-style:none}
+.ing li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--line);font-size:17px}
+.ing h4{margin:12px 0 2px;font:700 14px Figtree,sans-serif;color:var(--mute)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.dots button{min-width:0;min-height:0;width:12px;height:12px;padding:0;border-radius:50%;background:var(--line)}
+.dots button[aria-current=true]{background:var(--cran2)}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.shop section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.shop h3{font-size:22px;margin-bottom:6px}
+.shop label{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
+.shop input{width:22px;height:22px;accent-color:var(--cran);flex:none}
+.shop input:checked+span{text-decoration:line-through;color:var(--mute)}
+#timer{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--cran);color:#fff;border-radius:999px;padding:8px 8px 8px 22px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px #0005;z-index:9;max-width:calc(100vw - 24px)}
+#timer[hidden]{display:none}
+#timer strong{font-family:"Young Serif",serif;font-size:28px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#timer em{font-style:normal;color:#f4d6da;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#timer.ring{background:var(--gold);color:#2a1a05}
+#timer.ring em{color:#2a1a05}
+#timer button{background:#fff2;color:inherit}
+@media(max-width:600px){.tl li{grid-template-columns:1fr;gap:4px;padding:16px 18px}.tl time{font-size:26px}.slide{min-height:440px}.num{font-size:48px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Thanksgiving Cook Day</h1>
+  <p>Pies first thing, green beans mixed ahead, then mac and beans in the oven together after lunch, everything packed hot.</p>
+  <span class="leave">Start 10:00 am · out the door 3:00 pm</span>
+  <nav id="nav" aria-label="Sections">
+    <a href="#plan">Day plan</a>
+    <a href="#pies">Mini pies</a>
+    <a href="#mac">Mac &amp; cheese</a>
+    <a href="#beans">Green beans</a>
+    <a href="#shop">Shopping list</a>
+    <a href="#pack">Pack list</a>
+  </nav>
+</header>
+
+<main>
+  <section class="view" id="v-plan">
+    <h2 class="vt">The day, start to finish</h2>
+    <p class="lede">One oven. Tap a step to jump to its recipe card.</p>
+    <ol class="tl" id="tl"></ol>
+    <div class="tip"><strong>Make it easier:</strong> mix the green bean casseroles tonight and refrigerate them, or bake the mini pies tonight; they keep fine covered on the counter. Either one frees up your morning.</div>
+  </section>
+  <section class="view" id="v-pies" hidden></section>
+  <section class="view" id="v-mac" hidden></section>
+  <section class="view" id="v-beans" hidden></section>
+  <section class="view" id="v-shop" hidden>
+    <h2 class="vt">Shopping list</h2>
+    <p class="lede">Everything for all three recipes. Checks are saved on this device.</p>
+    <div class="shop" id="shoplist"></div>
+  </section>
+  <section class="view" id="v-pack" hidden>
+    <h2 class="vt">Pack list</h2>
+    <p class="lede">Check things off as they go in the car. Checks are saved on this device.</p>
+    <div class="shop" id="packlist"></div>
+  </section>
+</main>
+
+<div id="timer" hidden role="status" aria-live="polite"><div><em id="tlabel"></em><br><strong id="tclock">0:00</strong></div><button id="tstop" type="button">Stop</button></div>
+
+<script>
+{
+const RECIPES={
+ pies:{title:"Mini pies, apple + pumpkin",src:"Macy Blackwell's Mini Pies 3 Ways · 12 pies, one muffin tin",
+  ing:[["Crust",["2 refrigerated pie crusts","Cooking spray or butter for the tin","12-cup muffin tin","4-inch round cutter + small leaf cutter"]],
+       ["Apple (6 pies)",["1 can (21 oz) apple pie filling"]],
+       ["Pumpkin (6 pies)",["¾ cup pumpkin purée","1 egg","⅓ cup brown sugar","⅓ cup evaporated milk or heavy cream","¾ tsp pumpkin pie spice","Pinch of salt"]]],
+  steps:[
+   ["Heat the oven","Heat the oven to <strong>400°F</strong>. Grease all 12 cups of the muffin tin.","",0,["Oven: 400°F","1 muffin tin, 12 cups","Cooking spray or butter"]],
+   ["Cut the circles","Unroll both crusts and cut <strong>4-inch circles</strong>. Gather the scraps, reroll once, and cut more until you have <strong>12</strong>.","Cut about 12 small leaves from what's left. If you run short, skip a few.",0,["2 refrigerated pie crusts","12 circles, 4 inches across","Up to 12 small leaves"]],
+   ["Line the tin","Press one circle into each cup, pushing it into the bottom and up the sides.","",0,["12 crust circles","12 greased cups"]],
+   ["Make the pumpkin filling","Whisk everything until smooth.","Makes about 1¼ cups, enough for 6 pies.",0,["¾ cup pumpkin purée","1 egg","⅓ cup brown sugar","⅓ cup evaporated milk or heavy cream","¾ tsp pumpkin pie spice","Pinch of salt"]],
+   ["Fill the cups","Chop the apple slices smaller. Fill 6 cups with apple and 6 with pumpkin, each about <strong>¾ full</strong>.","The pumpkin puffs as it bakes, so don't overfill.",0,["Apple: 1 can (21 oz), about 3 heaping Tbsp per cup","Pumpkin: about 3 Tbsp per cup"]],
+   ["Bake, round one","Bake <strong>15 minutes</strong>.","",15,["400°F","15 minutes"]],
+   ["Add the leaves","Pull the tin out, set a leaf on top of each pie, and bake <strong>10 more minutes</strong> until golden.","",10,["12 crust leaves","400°F","10 minutes"]],
+   ["Cool and release","Let the pies sit in the tin <strong>15 minutes</strong>, then run a knife around each and lift it out.","Top with whipped cream to serve.",15,["15 minutes in the tin","Whipped cream, for serving"]]]},
+ mac:{title:"Baked mac & cheese",src:"Katie Cross · no roux, custard-style",
+  ing:[["Pasta",["32 oz chicken broth","1 cup water","1 box (16 oz) elbow pasta","1 stick (½ cup) salted butter, melted","½ cup sour cream","Salt and pepper"]],
+       ["Custard",["3 eggs","2 cups whole milk","1½ cups heavy whipping cream"]],
+       ["Cheese",["At least 16 oz (about 4 cups) shredded cheese"]]],
+  steps:[
+   ["Boil the broth","Bring the broth and water to a boil in a large pot.","",0,["32 oz chicken broth","1 cup water"]],
+   ["Cook the elbows","Cook the pasta in the broth until it's <strong>just short of al dente</strong>, about a minute under the box time. Drain.","It keeps cooking in the oven.",0,["1 box (16 oz) elbow pasta"]],
+   ["Season the pasta","In a big bowl, toss the pasta with the melted butter, sour cream, salt and pepper.","",0,["1 stick (½ cup) salted butter, melted","½ cup sour cream","About 1 tsp salt and ½ tsp pepper, to taste"]],
+   ["Whisk the custard","In another bowl, whisk the eggs, milk and cream together.","",0,["3 eggs","2 cups whole milk","1½ cups heavy whipping cream"]],
+   ["Layer it up","In a 9×13 dish, layer half the pasta, a third of the cheese, the rest of the pasta and another third of the cheese. Pour the custard over everything and top with the last of the cheese.","",0,["Seasoned pasta","16 oz (4 cups) shredded cheese, in thirds","All of the custard","9×13 baking dish"]],
+   ["Bake","Bake at <strong>375°F for 45 minutes</strong>, on the rack beside the green beans.","",45,["375°F","45 minutes"]],
+   ["Rest, then cover","Let it rest about <strong>15 minutes</strong> so the custard sets, then cover with foil for the drive.","",15,["15 minutes","Foil"]]]},
+ beans:{title:"Green bean casseroles ×2",src:"Your recipe · two dishes, mixed ahead",
+  ing:[["Each casserole",["4 cans (14.5 oz) green beans, drained","2 cans (10.5 oz) cream of mushroom soup","¼ tsp salt","¼ tsp pepper"]],
+       ["For both",["8 cans green beans","4 cans cream of mushroom soup","½ tsp salt + ½ tsp pepper","2 baking dishes (9×13 or 2-qt)","Crispy fried onions, optional (one 6-oz can)"]]],
+  steps:[
+   ["Drain the beans","Drain all the green beans well.","",0,["8 cans (14.5 oz) green beans"]],
+   ["Mix two dishes","In each baking dish, stir the beans and soup together, then season.","",0,["Per dish: 4 cans beans","Per dish: 2 cans cream of mushroom","Per dish: ¼ tsp salt, ¼ tsp pepper"]],
+   ["Cover and chill","Cover both dishes with foil and refrigerate until it's time to bake.","",0,["2 dishes, foil-covered","Fridge until 1:40"]],
+   ["Heat the oven","Heat the oven to <strong>375°F</strong>. The mac bakes at the same time.","",0,["375°F"]],
+   ["Bake","Bake uncovered about <strong>35 minutes</strong>, until bubbling at the edges.","Straight from the fridge they need a few extra minutes. Using fried onions? Scatter them on for the last 5 minutes.",35,["375°F","35 minutes","Fried onions (optional): ½ can per dish"]],
+   ["Cover and wrap","Cover each dish with foil and wrap in towels or set it in a cooler to stay hot.","",0,["Foil","Towels or a cooler"]]]}
+};
+const PLAN=[
+ ["10:00","Heat oven to 400°F, start the pies","Cut 12 crust circles and leaves, line the tin, whisk the pumpkin filling.","pies",1],
+ ["10:20","Mini pies into the oven","Fill 6 apple, 6 pumpkin. Bake 15 minutes.","pies",5],
+ ["10:35","Leaves on","Top each pie with a leaf and bake 10 more minutes.","pies",7],
+ ["10:45","Pies out to cool","Cool 15 minutes in the tin. Turn the oven off.","pies",8],
+ ["11:00","Green beans, mixed ahead","Pop the pies out. Drain 8 cans of beans, mix both casseroles, cover and refrigerate.","beans",1],
+ ["11:30","Get the mac ready to go","Shred the cheese if it isn't pre-shredded, set out the ingredients, clean up.","mac",1],
+ ["12:00","Lunch and a break","Nothing in the oven until 1:40.",null,null,"brk"],
+ ["12:45","Start the mac","Boil the broth, cook the elbows, season them, whisk the custard.","mac",1],
+ ["1:15","Assemble the mac","Layer it in the 9×13. Heat the oven to 375°F.","mac",5],
+ ["1:40","Everything in at 375°F","Mac on one rack, both casseroles (straight from the fridge) on the other.","mac",6],
+ ["2:15","Green beans out","Cover with foil and wrap to keep hot.","beans",6],
+ ["2:25","Mac out","Rest 15 minutes, then foil.","mac",7],
+ ["2:40","Pack the car","Run through the pack list.","pack",null],
+ ["3:00","Leave","",null,null,"final"]];
+const SHOP=[
+ ["Dairy & eggs",["4 eggs","1 stick salted butter","½ cup sour cream","2 cups whole milk","1½ cups heavy whipping cream","16 oz (4 cups) shredded cheese","Small can evaporated milk (or ⅓ cup extra cream)","Whipped cream"]],
+ ["Pantry",["1 box (16 oz) elbow pasta","32 oz chicken broth","8 cans (14.5 oz) green beans","4 cans (10.5 oz) cream of mushroom soup","1 can (15 oz) pumpkin purée","1 can (21 oz) apple pie filling","Brown sugar","Pumpkin pie spice","Salt and pepper","Crispy fried onions, 6 oz (optional)"]],
+ ["Cold case",["2 refrigerated pie crusts"]],
+ ["Supplies",["Foil","Cooking spray"]]];
+const PACK=[
+ ["Setup",["Table","Chairs","Canopy","Table cloths","Pie Face game"]],
+ ["Food",["Turkey","Turkey seasoning","Ham","Pineapple","Mini pies","Mac and cheese","Macaroni","Green bean casserole #1","Green bean casserole #2","Whipped cream"]],
+ ["Serving",["Serving spoons","Foil","Towels or a cooler for hot dishes","Container for the pies"]]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toMin=t=>{let[h,m]=t.split(":").map(Number);if(h<9)h+=12;return h*60+m};
+
+const tl=document.getElementById("tl");
+tl.innerHTML=PLAN.map(([t,b,w,r,s,cls])=>`<li class="${cls||""}" data-m="${toMin(t)}"><time>${t}</time><div><b>${b}</b>${w?`<div class="what">${w}</div>`:""}${r==="pack"?`<a class="go" href="#pack">Open the pack list →</a>`:r?`<a class="go" href="#${r}" data-step="${s}">${RECIPES[r].title} · step ${s} →</a>`:""}</div></li>`).join("");
+function markNow(){const d=new Date(),m=d.getHours()*60+d.getMinutes();const items=[...tl.children];items.forEach(li=>li.classList.remove("now","done"));
+ if(m<toMin("9:30")||m>toMin("3:30"))return;let cur=-1;items.forEach((li,i)=>{if(+li.dataset.m<=m)cur=i});
+ items.forEach((li,i)=>{if(i<cur)li.classList.add("done")});if(cur>=0)items[cur].classList.add("now")}
+markNow();setInterval(markNow,60000);
+
+const decks={};
+for(const key of Object.keys(RECIPES)){
+ const R=RECIPES[key],el=document.getElementById("v-"+key);
+ const ingHtml=R.ing.map(([h,list])=>`<h4>${h}</h4>`+list.map(i=>`<li>${i}</li>`).join("")).join("");
+ const slides=[`<article class="slide"><div class="num">✓</div><h3>What you need</h3><ul class="ing">${ingHtml}</ul></article>`]
+  .concat(R.steps.map(([h,p,n,tm,q],i)=>`<article class="slide"><div class="num">${i+1}</div><h3>${h}</h3><p>${p}</p>${q&&q.length?`<div class="qhead">For this step</div><ul class="qty">${q.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${n?`<p class="note">${n}</p>`:""}${tm?`<div class="foot"><button type="button" data-timer="${tm}" data-label="${esc(R.title+": "+h)}">Start ${tm}-minute timer</button></div>`:""}</article>`));
+ el.innerHTML=`<div class="deckhead"><div><h2>${R.title}</h2><div class="src">${R.src}</div></div><div class="ctrl"><button class="ghost" type="button" aria-label="Previous step">←</button><span aria-live="polite"></span><button type="button" aria-label="Next step">→</button></div></div><div class="deck" tabindex="0">${slides.join("")}</div><div class="dots">${slides.map((_,i)=>`<button type="button" aria-label="${i?"Step "+i:"Ingredients"}"></button>`).join("")}</div>`;
+ const deck=el.querySelector(".deck"),label=el.querySelector(".ctrl span"),[prev,next]=el.querySelectorAll(".ctrl button"),dots=[...el.querySelectorAll(".dots button")],n=slides.length;
+ const w=()=>deck.firstElementChild.offsetWidth+16;
+ const idx=()=>Math.round(deck.scrollLeft/w());
+ const go=i=>{i=Math.max(0,Math.min(n-1,i));deck.children[i].scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest",inline:"start"})};
+ const upd=()=>{const i=idx();label.textContent=i?`Step ${i} of ${n-1}`:"Ingredients";prev.disabled=i===0;next.disabled=i===n-1;dots.forEach((d,j)=>d.setAttribute("aria-current",j===i))};
+ deck.addEventListener("scroll",()=>requestAnimationFrame(upd));
+ prev.onclick=()=>go(idx()-1);next.onclick=()=>go(idx()+1);dots.forEach((d,j)=>d.onclick=()=>go(j));
+ decks[key]={go,idx,jump:i=>{deck.scrollLeft=i*w();upd()}};
+}
+
+function checklist(elId,list,key){let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+ const el=document.getElementById(elId);
+ el.innerHTML=list.map(([h,items],a)=>`<section><h3>${h}</h3>${items.map((x,b)=>{const id=`${key}-${a}-${b}`;return`<label><input type="checkbox" id="${id}"${saved[id]?" checked":""}><span>${x}</span></label>`}).join("")}</section>`).join("");
+ el.addEventListener("change",e=>{saved[e.target.id]=e.target.checked;try{localStorage.setItem(key,JSON.stringify(saved))}catch(err){}})}
+checklist("shoplist",SHOP,"tg-shop");checklist("packlist",PACK,"tg-pack");
+
+const views=["plan","pies","mac","beans","shop","pack"];
+const current=()=>{const h=location.hash.slice(1);return views.includes(h)?h:"plan"};
+document.addEventListener("keydown",e=>{const v=current();if(!decks[v]||e.target.closest("input"))return;
+ if(e.key==="ArrowRight"){e.preventDefault();decks[v].go(decks[v].idx()+1)}if(e.key==="ArrowLeft"){e.preventDefault();decks[v].go(decks[v].idx()-1)}});
+let pendingStep=null;
+function route(){const v=current();views.forEach(x=>document.getElementById("v-"+x).hidden=x!==v);
+ document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));
+ if(decks[v])requestAnimationFrame(()=>{decks[v].jump(pendingStep??decks[v].idx());pendingStep=null})}
+tl.addEventListener("click",e=>{const a=e.target.closest(".go");if(a&&a.dataset.step)pendingStep=+a.dataset.step});
+addEventListener("hashchange",()=>{route();scrollTo(0,0)});route();
+
+const T=document.getElementById("timer"),tc=document.getElementById("tclock"),tlb=document.getElementById("tlabel");let end=0,tick=null,actx=null;
+function beep(){try{actx=actx||new AudioContext();for(let k=0;k<3;k++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);const t0=actx.currentTime+k*.5;g.gain.setValueAtTime(.25,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.35);o.start(t0);o.stop(t0+.4)}}catch(e){}}
+function draw(){const s=Math.max(0,Math.round((end-Date.now())/1000));tc.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+ if(s===0){clearInterval(tick);T.classList.add("ring");tc.textContent="Done!";beep()}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-timer]");if(!b)return;
+ try{actx=actx||new AudioContext();actx.resume()}catch(err){}
+ clearInterval(tick);end=Date.now()+(+b.dataset.timer)*60000;tlb.textContent=b.dataset.label;T.classList.remove("ring");T.hidden=false;draw();tick=setInterval(draw,1000)});
+document.getElementById("tstop").onclick=()=>{clearInterval(tick);T.hidden=true};
+}
+</script>
+</body>
+</html>
