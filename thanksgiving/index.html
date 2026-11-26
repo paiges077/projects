@@ -89,7 +89,7 @@ button:disabled{opacity:.35;cursor:default}
 <body>
 <header>
   <h1>Thanksgiving Cook Day</h1>
-  <p>Pies first thing, green beans mixed ahead, then mac and beans in the oven together after lunch, everything packed hot.</p>
+  <p>Pies first thing, green beans mixed ahead, then a stovetop cheese sauce and both casseroles in the oven after lunch, everything packed hot.</p>
   <span class="leave">Start 10:00 am · out the door 3:00 pm</span>
   <nav id="nav" aria-label="Sections">
     <a href="#plan">Day plan</a>
@@ -141,18 +141,24 @@ const RECIPES={
    ["Bake, round one","Bake <strong>15 minutes</strong>.","",15,["400°F","15 minutes"]],
    ["Add the leaves","Pull the tin out, set a leaf on top of each pie, and bake <strong>10 more minutes</strong> until golden.","",10,["12 crust leaves","400°F","10 minutes"]],
    ["Cool and release","Let the pies sit in the tin <strong>15 minutes</strong>, then run a knife around each and lift it out.","Top with whipped cream to serve.",15,["15 minutes in the tin","Whipped cream, for serving"]]]},
- mac:{title:"Baked mac & cheese",src:"Katie Cross · no roux, custard-style",
-  ing:[["Pasta",["32 oz chicken broth","1 cup water","1 box (16 oz) elbow pasta","1 stick (½ cup) salted butter, melted","½ cup sour cream","Salt and pepper"]],
-       ["Custard",["3 eggs","2 cups whole milk","1½ cups heavy whipping cream"]],
-       ["Cheese",["At least 16 oz (about 4 cups) shredded cheese"]]],
+ mac:{title:"Baked mac & cheese",src:"Tini (tinekeyounger) · roux + béchamel, three cheeses",
+  ing:[["Pasta",["1 lb cavatappi pasta","Salt for the pasta water"]],
+       ["Cheese (shred your own, split in half)",["1 lb mozzarella","1 lb Colby Jack","8 oz cheddar"]],
+       ["Seasoning mix (she doesn't measure; these are starting amounts)",["1 tsp salt","2 tsp smoked paprika","1 tsp garlic powder","½ tsp black pepper"]],
+       ["Sauce",["3 Tbsp butter","3 Tbsp all-purpose flour","1 can (12 oz) evaporated milk (not condensed)","2 cups heavy cream","1 Tbsp Dijon mustard","Splash of milk, if the sauce gets too thick"]]],
   steps:[
-   ["Boil the broth","Bring the broth and water to a boil in a large pot.","",0,["32 oz chicken broth","1 cup water"]],
-   ["Cook the elbows","Cook the pasta in the broth until it's <strong>just short of al dente</strong>, about a minute under the box time. Drain.","It keeps cooking in the oven.",0,["1 box (16 oz) elbow pasta"]],
-   ["Season the pasta","In a big bowl, toss the pasta with the melted butter, sour cream, salt and pepper.","",0,["1 stick (½ cup) salted butter, melted","½ cup sour cream","About 1 tsp salt and ½ tsp pepper, to taste"]],
-   ["Whisk the custard","In another bowl, whisk the eggs, milk and cream together.","",0,["3 eggs","2 cups whole milk","1½ cups heavy whipping cream"]],
-   ["Layer it up","In a 9×13 dish, layer half the pasta, a third of the cheese, the rest of the pasta and another third of the cheese. Pour the custard over everything and top with the last of the cheese.","",0,["Seasoned pasta","16 oz (4 cups) shredded cheese, in thirds","All of the custard","9×13 baking dish"]],
-   ["Bake","Bake at <strong>375°F for 45 minutes</strong>, on the rack beside the green beans.","",45,["375°F","45 minutes"]],
-   ["Rest, then cover","Let it rest about <strong>15 minutes</strong> so the custard sets, then cover with foil for the drive.","",15,["15 minutes","Foil"]]]},
+   ["Shred and split the cheese","Shred all three cheeses and toss them together. Split into <strong>two equal bowls</strong>: one for the sauce, one for layering.","Shredding your own melts smoother than bagged.",0,["1 lb mozzarella","1 lb Colby Jack","8 oz cheddar","Two bowls, about 20 oz each"]],
+   ["Mix the seasonings","Stir the seasonings together in a small bowl.","",0,["1 tsp salt","2 tsp smoked paprika","1 tsp garlic powder","½ tsp black pepper"]],
+   ["Boil the pasta","Boil the cavatappi in well-salted water (salty like the ocean) for <strong>8 minutes</strong>. Drain.","",8,["1 lb cavatappi","Salt for the water"]],
+   ["Bloom the spices","On <strong>low</strong> heat, melt the butter. Add <strong>half</strong> the seasoning mix and stir about 30 seconds.","",0,["3 Tbsp butter","Half the seasoning mix"]],
+   ["Make the roux","Whisk in the flour and cook on low <strong>3–5 minutes</strong>, stirring.","",4,["3 Tbsp all-purpose flour"]],
+   ["Add the evaporated milk","Turn the heat to low-medium. Pour in the evaporated milk a little at a time, whisking out every lump.","",0,["1 can (12 oz) evaporated milk"]],
+   ["Add the cream","Add the cream the same way, a little at a time, whisking. Stir in the rest of the seasoning mix and the Dijon.","",0,["2 cups heavy cream","The other half of the seasoning mix","1 Tbsp Dijon mustard"]],
+   ["Melt in the cheese","Turn the heat to <strong>low</strong>. Add the sauce bowl of cheese a handful at a time, whisking until each melts.","Too thick? Whisk in a splash of milk. Keep it on low so it doesn't turn grainy.",0,["Sauce bowl of cheese (about 20 oz)","Splash of milk, if needed"]],
+   ["Fold in the pasta","Switch to a spatula and fold the cooked cavatappi into the cheese sauce.","",0,["Cooked cavatappi"]],
+   ["Layer it up","In a 9×13: half the pasta, half the layering cheese, the rest of the pasta, the rest of the cheese on top.","",0,["Layering bowl of cheese (about 20 oz), in two parts","9×13 baking dish"]],
+   ["Bake","Bake at <strong>350°F for 20–25 minutes</strong>, until bubbling.","",25,["350°F","20–25 minutes"]],
+   ["Broil the top","Broil about <strong>2 minutes</strong> until the top is golden. Watch it the whole time.","Rest 10 minutes, then cover with foil for the drive.",2,["Broil, 2 minutes","Foil"]]]},
  beans:{title:"Green bean casseroles ×2",src:"Your recipe · two dishes, mixed ahead",
   ing:[["Each casserole",["4 cans (14.5 oz) green beans, drained","2 cans (10.5 oz) cream of mushroom soup","¼ tsp salt","¼ tsp pepper"]],
        ["For both",["8 cans green beans","4 cans cream of mushroom soup","½ tsp salt + ½ tsp pepper","2 baking dishes (9×13 or 2-qt)","Crispy fried onions, optional (one 6-oz can)"]]],
@@ -160,8 +166,8 @@ const RECIPES={
    ["Drain the beans","Drain all the green beans well.","",0,["8 cans (14.5 oz) green beans"]],
    ["Mix two dishes","In each baking dish, stir the beans and soup together, then season.","",0,["Per dish: 4 cans beans","Per dish: 2 cans cream of mushroom","Per dish: ¼ tsp salt, ¼ tsp pepper"]],
    ["Cover and chill","Cover both dishes with foil and refrigerate until it's time to bake.","",0,["2 dishes, foil-covered","Fridge until 1:40"]],
-   ["Heat the oven","Heat the oven to <strong>375°F</strong>. The mac bakes at the same time.","",0,["375°F"]],
-   ["Bake","Bake uncovered about <strong>35 minutes</strong>, until bubbling at the edges.","Straight from the fridge they need a few extra minutes. Using fried onions? Scatter them on for the last 5 minutes.",35,["375°F","35 minutes","Fried onions (optional): ½ can per dish"]],
+   ["Heat the oven","Heat the oven to <strong>350°F</strong>. The mac joins them partway through.","",0,["350°F"]],
+   ["Bake","Bake uncovered about <strong>40 minutes</strong> at 350°F, until bubbling at the edges.","Straight from the fridge they need a few extra minutes. Using fried onions? Scatter them on for the last 5 minutes.",40,["350°F","40 minutes","Fried onions (optional): ½ can per dish"]],
    ["Cover and wrap","Cover each dish with foil and wrap in towels or set it in a cooler to stay hot.","",0,["Foil","Towels or a cooler"]]]}
 };
 const PLAN=[
@@ -170,18 +176,20 @@ const PLAN=[
  ["10:35","Leaves on","Top each pie with a leaf and bake 10 more minutes.","pies",7],
  ["10:45","Pies out to cool","Cool 15 minutes in the tin. Turn the oven off.","pies",8],
  ["11:00","Green beans, mixed ahead","Pop the pies out. Drain 8 cans of beans, mix both casseroles, cover and refrigerate.","beans",1],
- ["11:30","Get the mac ready to go","Shred the cheese if it isn't pre-shredded, set out the ingredients, clean up.","mac",1],
+ ["11:30","Shred and split the cheese","Shred the mozzarella, Colby Jack and cheddar, split into two bowls, mix the seasonings.","mac",1],
  ["12:00","Lunch and a break","Nothing in the oven until 1:40.",null,null,"brk"],
- ["12:45","Start the mac","Boil the broth, cook the elbows, season them, whisk the custard.","mac",1],
- ["1:15","Assemble the mac","Layer it in the 9×13. Heat the oven to 375°F.","mac",5],
- ["1:40","Everything in at 375°F","Mac on one rack, both casseroles (straight from the fridge) on the other.","mac",6],
- ["2:15","Green beans out","Cover with foil and wrap to keep hot.","beans",6],
- ["2:25","Mac out","Rest 15 minutes, then foil.","mac",7],
+ ["12:50","Boil the pasta","Salted water, cavatappi for 8 minutes.","mac",3],
+ ["1:00","Make the cheese sauce","Bloom spices in butter, roux, evaporated milk, cream, Dijon, then melt in the sauce cheese.","mac",4],
+ ["1:30","Assemble the mac","Fold in the pasta and layer it in the 9×13 with the rest of the cheese. Heat the oven to 350°F.","mac",9],
+ ["1:40","Green beans in at 350°F","Both casseroles straight from the fridge, about 40 minutes.","beans",5],
+ ["1:55","Mac in","Mac on the other rack, 20–25 minutes.","mac",11],
+ ["2:20","Beans out, broil the mac","Pull the beans and foil them. Broil the mac about 2 minutes, watching it.","mac",12],
+ ["2:25","Mac out","Rest 10 minutes, then foil.","mac",12],
  ["2:40","Pack the car","Run through the pack list.","pack",null],
  ["3:00","Leave","",null,null,"final"]];
 const SHOP=[
- ["Dairy & eggs",["4 eggs","1 stick salted butter","½ cup sour cream","2 cups whole milk","1½ cups heavy whipping cream","16 oz (4 cups) shredded cheese","Small can evaporated milk (or ⅓ cup extra cream)","Whipped cream"]],
- ["Pantry",["1 box (16 oz) elbow pasta","32 oz chicken broth","8 cans (14.5 oz) green beans","4 cans (10.5 oz) cream of mushroom soup","1 can (15 oz) pumpkin purée","1 can (21 oz) apple pie filling","Brown sugar","Pumpkin pie spice","Salt and pepper","Crispy fried onions, 6 oz (optional)"]],
+ ["Dairy & eggs",["1 egg (pumpkin pies)","3 Tbsp butter","2 cups heavy cream","1 lb mozzarella (block)","1 lb Colby Jack (block)","8 oz cheddar (block)","Splash of milk","Small can evaporated milk or cream (pumpkin pies)","Whipped cream"]],
+ ["Pantry",["1 lb cavatappi pasta","1 can (12 oz) evaporated milk (mac)","All-purpose flour","Dijon mustard","Smoked paprika","Garlic powder","8 cans (14.5 oz) green beans","4 cans (10.5 oz) cream of mushroom soup","1 can (15 oz) pumpkin purée","1 can (21 oz) apple pie filling","Brown sugar","Pumpkin pie spice","Salt and pepper","Crispy fried onions, 6 oz (optional)"]],
  ["Cold case",["2 refrigerated pie crusts"]],
  ["Supplies",["Foil","Cooking spray"]]];
 const PACK=[
