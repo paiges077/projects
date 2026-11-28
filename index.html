@@ -35,8 +35,7 @@ a.card:focus-visible{outline:3px solid var(--c);outline-offset:3px}
 {
 // Add a project: put its folder next to this file, then add a line here.
 const PROJECTS=[
-  {path:"thanksgiving/",title:"Thanksgiving Cook Day",note:"Day plan, step-by-step recipes, shopping and pack lists",color:"#7a1f2b"},
-  {path:"simon-cabinets/",title:"Simon House Cabinets",note:"Lily Ann V9 order by room: quote, floor plans, what to confirm",color:"#b8936a"}
+  {path:"thanksgiving/",title:"Thanksgiving Cook Day",note:"Day plan, step-by-step recipes, shopping and pack lists",color:"#7a1f2b"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("grid").innerHTML=PROJECTS.map(p=>`<a class="card" href="${esc(p.path)}" style="--c:${esc(p.color)}"><span class="sw"></span><h2>${esc(p.title)}</h2><p>${esc(p.note)}</p></a>`).join("");
